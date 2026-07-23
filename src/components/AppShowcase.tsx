@@ -1,11 +1,20 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion, useMotionValue, useTransform, useSpring, useScroll } from 'motion/react';
-import { Coffee, Heart, ShoppingBag, Smartphone, Zap } from 'lucide-react';
+import { Coffee, Heart, ShoppingBag, Smartphone, Zap, Check } from 'lucide-react';
+import { CoffeeItem } from '../data/coffeeData';
 
-export const AppShowcase: React.FC = () => {
+interface AppShowcaseProps {
+  onAddToCart?: (item: CoffeeItem) => void;
+}
+
+export const AppShowcase: React.FC<AppShowcaseProps> = ({ onAddToCart }) => {
   const sectionRef = useRef<HTMLDivElement>(null);
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
+
+  const [liked1, setLiked1] = useState(false);
+  const [liked2, setLiked2] = useState(true);
+  const [addedSuccess, setAddedSuccess] = useState(false);
 
   // Mouse tilt
   const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [8, -8]), { stiffness: 200, damping: 20 });
@@ -32,6 +41,30 @@ export const AppShowcase: React.FC = () => {
   const handleMouseLeave = () => {
     mouseX.set(0);
     mouseY.set(0);
+  };
+
+  const handleAddLatteCart = () => {
+    if (onAddToCart) {
+      onAddToCart({
+        id: 'latte-grand-app',
+        name: 'Latte Grand',
+        category: 'milk',
+        price: 3.50,
+        rating: 5.0,
+        reviewsCount: 230,
+        description: 'Single-origin espresso layered with oat micro-foam milk and hand poured heart crema art.',
+        shortDesc: 'Oat Micro-foam Milk, Ristretto Shot, 280 ml',
+        origin: 'Antioquia, Colombia',
+        roastLevel: 'Medium Roast',
+        notes: ['Silky Foam', 'Dark Cocoa'],
+        image: 'https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=400&q=80',
+        topDownImage: 'https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=400&q=80',
+        calories: '120 kcal',
+        volume: '280 ml',
+      });
+    }
+    setAddedSuccess(true);
+    setTimeout(() => setAddedSuccess(false), 1400);
   };
 
   return (
@@ -116,7 +149,9 @@ export const AppShowcase: React.FC = () => {
               <div className="bg-[#000000] text-[#F0EAE1] p-2 rounded-2xl flex items-center justify-around text-xs mt-2 border border-[#C88A4B]/20">
                 <Coffee className="w-4 h-4 text-[#C88A4B]" />
                 <ShoppingBag className="w-4 h-4 text-[#9A938A]" />
-                <Heart className="w-4 h-4 text-[#9A938A]" />
+                <button onClick={() => setLiked1(!liked1)} className="cursor-pointer">
+                  <Heart className={`w-4 h-4 ${liked1 ? 'text-rose-500 fill-current' : 'text-[#9A938A]'}`} />
+                </button>
               </div>
             </motion.div>
 
@@ -158,11 +193,28 @@ export const AppShowcase: React.FC = () => {
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <div className="p-1.5 rounded-full bg-[#C88A4B]/20 text-rose-400">
-                    <Heart className="w-3.5 h-3.5 fill-current" />
-                  </div>
-                  <button className="px-3 py-1.5 rounded-full bg-[#C88A4B] hover:bg-[#E5B880] text-[#F0EAE1] hover:text-[#000000] text-[10px] font-bold transition-colors">
-                    Add To Cart +
+                  <button
+                    onClick={() => setLiked2(!liked2)}
+                    className="p-1.5 rounded-full bg-[#C88A4B]/20 text-rose-400 cursor-pointer"
+                  >
+                    <Heart className={`w-3.5 h-3.5 ${liked2 ? 'fill-current' : ''}`} />
+                  </button>
+                  <button
+                    onClick={handleAddLatteCart}
+                    className={`px-3 py-1.5 rounded-full text-[10px] font-bold transition-all duration-300 flex items-center gap-1 cursor-pointer ${
+                      addedSuccess
+                        ? 'bg-emerald-600 text-white'
+                        : 'bg-[#C88A4B] hover:bg-[#E5B880] text-[#F0EAE1] hover:text-[#000000]'
+                    }`}
+                  >
+                    {addedSuccess ? (
+                      <>
+                        <Check className="w-3 h-3" />
+                        <span>Added!</span>
+                      </>
+                    ) : (
+                      <span>Add To Cart +</span>
+                    )}
                   </button>
                 </div>
               </div>

@@ -134,7 +134,7 @@ export default function App() {
 
         {/* Section 5: Mobile App Showcase */}
         <StackedSection zIndex={50}>
-          <AppShowcase />
+          <AppShowcase onAddToCart={handleAddToCart} />
         </StackedSection>
 
         {/* Section 6: Reserve Table CTA */}
