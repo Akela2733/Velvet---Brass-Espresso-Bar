@@ -10,6 +10,7 @@ import { ReserveCTA } from './components/ReserveCTA';
 import { Footer } from './components/Footer';
 import { CartDrawer, CartEntry } from './components/CartDrawer';
 import { CoffeeDetailModal } from './components/CoffeeDetailModal';
+import { ReservationModal } from './components/ReservationModal';
 import { CoffeeItem } from './data/coffeeData';
 import { StackedSection } from './components/StackedSection';
 
@@ -167,6 +168,12 @@ export default function App() {
         item={selectedProduct}
         onClose={() => setSelectedProduct(null)}
         onAddToCart={handleAddToCart}
+      />
+
+      {/* Global Table Reservation Modal Popup */}
+      <ReservationModal
+        isOpen={isReserveModalOpen}
+        onClose={() => setIsReserveModalOpen(false)}
       />
     </div>
   );
